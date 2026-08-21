@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Murad Digital - Personal Portfolio">
+
+  <title>Murad Digital | Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #172033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --border: rgba(255,255,255,.09);
+      --shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(15,23,42,.1);
+      --shadow: 0 20px 60px rgba(15,23,42,.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: .3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(15px);
+      background: rgba(11,17,32,.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light header {
+      background: rgba(248,250,252,.8);
+    }
+
+    nav {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .18;
+      z-index: -1;
+    }
+
+    .hero::before {
+      background: var(--primary);
+      top: 10%;
+      right: -100px;
+    }
+
+    .hero::after {
+      background: var(--secondary);
+      bottom: 0;
+      left: -100px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 700px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: .25s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #06111d;
+      font-weight: bold;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      margin-bottom: 45px;
+    }
+
+    .section-title small {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-top: 5px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 32px;
+      color: var(--primary);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* SKILLS */
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .skill {
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: .25s;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .skill h3 {
+      margin-bottom: 5px;
+    }
+
+    .skill p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .service {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-number {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* PROJECTS */
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .filter {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      background: var(--primary);
+      color: #07111b;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .project {
+      overflow: hidden;
+    }
+
+    .project-top {
+      height: 150px;
+      border-radius: 15px;
+      background:
+        linear-gradient(135deg,
+        var(--primary),
+        var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 20px;
+      background: var(--card-2);
+      color: var(--primary);
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 25px;
+    }
+
+    .contact-list {
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .contact-item strong {
+      color: var(--text);
+      display: block;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: .7s;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+
+      .nav-links {
+        position: absolute;
+        top: 75px;
+        right: 4%;
+        left: 4%;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 20px;
+        flex-direction: column;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills,
+      .services,
+      .projects {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+
+      section {
+        padding: 70px 0;
+      }
+
+      .hero h1 {
+        font-size: 44px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .skills,
+      .services,
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+
+      <a href="#home" class="logo">
+        MURAD<span>.</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">عني</a></li>
+        <li><a href="#skills">المهارات</a></li>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#projects">المشاريع</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn">☀</button>
+        <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+      </div>
+
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+    <div class="container">
+
+      <div class="hero-content reveal">
+
+        <span class="badge">
+          متوفر للعمل على مشاريع رقمية
+        </span>
+
+        <h1>
+          أنا <span>مراد</span><br>
+          مطور ومصمم رقمي
+        </h1>
+
+        <p>
+          أعمل على تطوير المواقع والتطبيقات وصناعة
+          المحتوى والتصميم الرقمي، وأحوّل الأفكار إلى
+          تجارب رقمية عملية وحديثة.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">
+            شاهد مشاريعي
+          </a>
+
+          <a href="#contact" class="btn btn-secondary">
+            تواصل معي
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container">
+
+      <div class="section-title reveal">
+        <small>ABOUT ME</small>
+        <h2>نبذة عني</h2>
+        <p>
+          مطور ومصمم رقمي أعمل على تطوير مهاراتي التقنية
+          والإبداعية باستمرار.
+        </p>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="card reveal">
+          <h3>من أنا؟</h3>
+
+          <p>
+            أنا مراد عبدالمؤمن كباشي، مهتم بالتكنولوجيا
+            والبرمجة والتصميم وصناعة المحتوى.
+            أتعلم وأطوّر مهاراتي في تطوير الويب والتطبيقات
+            بالإضافة إلى التصميم ومونتاج الفيديو.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <h3>هدفي</h3>
+
+          <p>
+            بناء مشاريع رقمية حقيقية، تطوير خبرتي العملية،
+            والعمل على حلول تجمع بين التكنولوجيا والإبداع.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="card stat reveal">
+          <strong>5+</strong>
+          <span>تقنيات أتعلمها</span>
+        </div>
+
+        <div class="card stat reveal">
+          <strong>3+</strong>
+          <span>مجالات إبداعية</span>
+        </div>
+
+        <div class="card stat reveal">
+          <strong>100%</strong>
+          <span>تعلم مستمر</span>
+        </div>
+
+        <div class="card stat reveal">
+          <strong>∞</strong>
+          <span>أفكار ومشاريع</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+    <div class="container">
+
+      <div class="section-title reveal">
+        <small>SKILLS</small>
+        <h2>مهاراتي</h2>
+        <p>مجموعة من المهارات التقنية والإبداعية التي أعمل على تطويرها.</p>
+      </div>
+
+      <div class="skills">
+
+        <div class="skill reveal">
+          <h3>HTML</h3>
+          <p>بناء هيكل صفحات الويب بطريقة منظمة.</p>
+        </div>
+
+        <div class="skill reveal">
+          <h3>CSS</h3>
+          <p>تصميم واجهات حديثة ومتجاوبة.</p>
+        </div>
+
+        <div class="skill reveal">
+          <h3>JavaScript</h3>
+          <p>إضافة التفاعل والمنطق إلى المواقع.</p>
+        </div>
+
+        <div class="skill reveal">
+          <h3>Python</h3>
+          <p>أساسيات البرمجة وبناء المنطق البرمجي.</p>
+        </div>
+
+        <div class="skill reveal">
+          <h3>Flutter</h3>
+          <p>تطوير تطبيقات متعددة المنصات.</p>
+        </div>
+
+        <div class="skill reveal">
+          <h3>Git & GitHub</h3>
+          <p>إدارة المشاريع البرمجية وتتبع التغييرات.</p>
+        </div>
+
+        <div class="skill reveal">
+          <h3>Graphic Design</h3>
+          <p>إنشاء وتصميم المحتوى البصري.</p>
+        </div>
+
+        <div class="skill reveal">
+          <h3>Video Editing</h3>
+          <p>تحرير ومونتاج الفيديو للمحتوى الرقمي.</p>
+        </div>
+
+        <div class="skill reveal">
+          <h3>Content Creation</h3>
+          <p>إنشاء وإدارة محتوى وسائل التواصل الاجتماعي.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SERVICES -->
+
+  <section id="services">
+    <div class="container">
+
+      <div class="section-title reveal">
+        <small>SERVICES</small>
+        <h2>ماذا أستطيع أن أقدم؟</h2>
+      </div>
+
+      <div class="services">
+
+        <div class="card service reveal">
+          <span class="service-number">01</span>
+          <h3>تطوير المواقع</h3>
+          <p>
+            تصميم وتطوير مواقع حديثة ومتجاوبة باستخدام تقنيات الويب.
+          </p>
+        </div>
+
+        <div class="card service reveal">
+          <span class="service-number">02</span>
+          <h3>التصميم الرقمي</h3>
+          <p>
+            إنشاء تصاميم ومحتوى بصري مناسب للعلامات التجارية
+            ووسائل التواصل.
+          </p>
+        </div>
+
+        <div class="card service reveal">
+          <span class="service-number">03</span>
+          <h3>مونتاج الفيديو</h3>
+          <p>
+            تحرير الفيديو وإعداد محتوى قصير مناسب لمنصات التواصل.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container">
+
+      <div class="section-title reveal">
+        <small>PROJECTS</small>
+        <h2>مشاريعي</h2>
+        <p>نماذج من المشاريع الرقمية التي أعمل عليها.</p>
+      </div>
+
+      <div class="filters">
+
+        <button class="filter active" data-filter="all">
+          الكل
+        </button>
+
+        <button class="filter" data-filter="web">
+          Web
+        </button>
+
+        <button class="filter" data-filter="design">
+          Design
+        </button>
+
+        <button class="filter" data-filter="content">
+          Content
+        </button>
+
+      </div>
+
+      <div class="projects">
+
+        <article class="card project reveal" data-category="web">
+
+          <div class="project-top">
+            💻
+          </div>
+
+          <h3>Murad Digital Portfolio</h3>
+
+          <p>
+            موقع Portfolio شخصي احترافي لعرض المهارات
+            والخدمات والمشاريع.
+          </p>
+
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+
+        </article>
+
+
+        <article class="card project reveal" data-category="design">
+
+          <div class="project-top">
+            🎨
+          </div>
+
+          <h3>Digital Design System</h3>
+
+          <p>
+            نظام بصري تجريبي لتنظيم الهوية والمحتوى
+            الرقمي للمشاريع الصغيرة.
+          </p>
+
+          <div class="tags">
+            <span class="tag">UI</span>
+            <span class="tag">Design</span>
+          </div>
+
+        </article>
+
+
+        <article class="card project reveal" data-category="content">
+
+          <div class="project-top">
+            🎬
+          </div>
+
+          <h3>Social Content Project</h3>
+
+          <p>
+            مشروع تجريبي لتنظيم أفكار المحتوى القصير
+            لمنصات التواصل الاجتماعي.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Content</span>
+            <span class="tag">Video</span>
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="section-title reveal">
+        <small>CONTACT</small>
+        <h2>تواصل معي</h2>
+        <p>
+          لديك فكرة أو مشروع؟ يمكنك التواصل معي.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="card reveal">
+
+          <h3>بيانات التواصل</h3>
+
+          <div class="contact-list">
+
+            <div class="contact-item">
+              <strong>البريد الإلكتروني</strong>
+              Muradabdalmumn45@gmail.com
+            </div>
+
+            <div class="contact-item">
+              <strong>الهاتف</strong>
+              +249120287356
+            </div>
+
+            <div class="contact-item">
+              <strong>الموقع</strong>
+              السودان
+            </div>
+
+            <div class="contact-item">
+              <strong>TikTok</strong>
+              @murad_12028
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="card reveal">
+
+          <h3>أرسل رسالة</h3>
+
+          <form id="contactForm">
+
+            <input
+              type="text"
+              id="name"
+              placeholder="اسمك"
+              required
+            >
+
+            <input
+              type="email"
+              id="email"
+              placeholder="بريدك الإلكتروني"
+              required
+            >
+
+            <textarea
+              id="message"
+              placeholder="اكتب رسالتك..."
+              required
+            ></textarea>
+
+            <button
+              class="btn btn-primary"
+              type="submit">
+              إرسال الرسالة
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="container">
+    <p>
+      © <span id="year"></span> Murad Digital — جميع الحقوق محفوظة.
+    </p>
+  </div>
+</footer>
+
+
+<script>
+
+  /* THEME */
+
+  const themeBtn = document.getElementById("themeBtn");
+
+  themeBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("light");
+
+    if (document.body.classList.contains("light")) {
+      themeBtn.textContent = "🌙";
+      localStorage.setItem("theme", "light");
+    } else {
+      themeBtn.textContent = "☀";
+      localStorage.setItem("theme", "dark");
+    }
+
+  });
+
+
+  if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light");
+    themeBtn.textContent = "🌙";
+  }
+
+
+  /* MOBILE MENU */
+
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+    });
+
+  });
+
+
+  /* PROJECT FILTER */
+
+  const filters = document.querySelectorAll(".filter");
+  const projects = document.querySelectorAll(".project");
+
+  filters.forEach(filter => {
+
+    filter.addEventListener("click", () => {
+
+      filters.forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      filter.classList.add("active");
+
+      const category = filter.dataset.filter;
+
+      projects.forEach(project => {
+
+        if (
+          category === "all" ||
+          project.dataset.category === category
+        ) {
+          project.style.display = "block";
+        } else {
+          project.style.display = "none";
+        }
+
+      });
+
+    });
+
+  });
+
+
+  /* CONTACT FORM */
+
+  const form = document.getElementById("contactForm");
+
+  form.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const subject =
+      encodeURIComponent("رسالة من Portfolio");
+
+    const body =
+      encodeURIComponent(
+        `الاسم: ${name}\n\nالبريد: ${email}\n\nالرسالة:\n${message}`
+      );
+
+    window.location.href =
+      `mailto:Muradabdalmumn45@gmail.com?subject=${subject}&body=${body}`;
+
+  });
+
+
+  /* SCROLL REVEAL */
+
+  const revealElements =
+    document.querySelectorAll(".reveal");
+
+  const observer =
+    new IntersectionObserver(
+      entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.1
+      }
+    );
+
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+
+  /* YEAR */
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
